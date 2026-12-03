@@ -16,16 +16,16 @@ interface Intro {
 
 export const HERO_INTRO: Record<Lang, Intro> = {
   es: {
-    lead: 'Product Engineer con más de 6 años construyendo productos fintech. En ',
+    lead: 'Product Engineer con más de 6 años en fintech y govtech. Construyo productos y las plataformas de datos que los alimentan. En ',
     middle:
-      ' lideré el frontend de los pagos masivos y del nuevo onboarding de empresas, y llevé el design system de B2C a B2B. Hoy estudio Economía y ',
+      ' lideré el frontend de los pagos masivos y del onboarding de empresas; antes construí lakehouses y pipelines de datos en AWS. Hoy estudio Economía y ',
     link: 'estoy abierto a nuevos retos',
     after: '.',
   },
   en: {
-    lead: 'Product Engineer with 6+ years building fintech products. At ',
+    lead: 'Product Engineer with 6+ years in fintech and govtech. I build products and the data platforms that feed them. At ',
     middle:
-      " I led the frontend for bulk payments and the new business onboarding, and took the design system from B2C to B2B. I'm studying Economics and ",
+      " I led the frontend for bulk payments and business onboarding; before that I built lakehouses and data pipelines on AWS. I'm studying Economics and ",
     link: "I'm open to new challenges",
     after: '.',
   },

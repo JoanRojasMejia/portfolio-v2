@@ -6,10 +6,10 @@
         <div class="links">
           <a
             v-for="l in LINKS.filter((x) => x.href)"
-            :key="l.label"
+            :key="l.href"
             :href="l.href"
-            v-bind="l.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' }"
-          ><span>{{ l.label }}</span><span class="arrow">↗</span></a>
+            v-bind="l.download ? { download: '' } : l.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' }"
+          ><span>{{ L(l.label, lang) }}</span><span class="arrow">{{ l.download ? '↓' : '↗' }}</span></a>
         </div>
       </div>
       <div class="ticket">
@@ -40,7 +40,8 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { LINKS } from '../lib/data';
-import { clock, t, today } from '../lib/site';
+import { L } from '../lib/i18n';
+import { clock, lang, t, today } from '../lib/site';
 
 const visitor = ref('');
 onMounted(() => {

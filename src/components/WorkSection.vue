@@ -2,7 +2,7 @@
   <section id="trabajo" class="sheet" data-screen-label="Trabajo">
     <SheetLabel no="02" :label="t.work" class="label" />
 
-    <!-- Global66: proyectos actuales, en tarjetas grandes -->
+    <!-- Casos destacados, en tarjetas grandes (group: 'main' en data.ts) -->
     <div class="list">
       <article v-for="p in current" :key="p.id" class="project">
         <a :href="p.href" class="shot" :aria-label="`${t.viewCase}: ${p.title}`">
@@ -105,7 +105,7 @@ const all = computed(() =>
 const mounted = ref(false);
 onMounted(() => (mounted.value = true));
 const teaserOf = (tz: WorkMedia['teaser']) => tz[mounted.value && theme.value === 'dark' ? 'dark' : 'light'];
-const current = computed(() => all.value.filter(p => p.group === 'g66'));
+const current = computed(() => all.value.filter(p => p.group === 'main'));
 const showPrev = ref(false);
 const previous = computed(() => all.value.filter(p => p.group === 'prev'));
 </script>

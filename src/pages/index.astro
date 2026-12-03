@@ -9,6 +9,6 @@ import { getGymCalendar } from '../lib/hevy';
 // ya resueltos (la canción y los conteos por día), nunca las claves.
 const [track, contrib, gym] = await Promise.all([getRecentTrack(), getContributions(), getGymCalendar()]);
 ---
-<Layout title="Joan Rojas — Product Engineer">
+<Layout title="Joan Rojas — Product & Data Engineer">
   <Portfolio client:load hero="editorial" track={track} contrib={contrib} gym={gym} />
 </Layout>

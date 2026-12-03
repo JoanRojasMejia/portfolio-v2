@@ -66,31 +66,70 @@ export const CASE_SUMMARY: Record<string, CaseSummary> = {
       en: 'I built the front-end from scratch, end to end.',
     },
     result: {
-      es: 'Pagos masivos en una sola operación, en el producto core.',
-      en: 'Bulk payments in a single operation, in the core product.',
+      es: 'Pagos masivos en una sola operación, 40% más rápidos para las empresas.',
+      en: 'Bulk payments in a single operation, 40% faster for businesses.',
     },
     facts: {
       es: [
-        { value: '1', label: 'operación para varios envíos' },
-        { value: '3', label: 'pasos: crear, validar, confirmar' },
+        { value: '40%', label: 'más rápido para las empresas' },
+        { value: 'XLS', label: 'carga masiva de envíos' },
         { value: '0 → 1', label: 'frontend desde cero' },
       ],
       en: [
-        { value: '1', label: 'operation for many transfers' },
-        { value: '3', label: 'steps: create, validate, confirm' },
+        { value: '40%', label: 'faster for businesses' },
+        { value: 'XLS', label: 'bulk upload of transfers' },
         { value: '0 → 1', label: 'front-end from scratch' },
       ],
     },
     deep: {
       es: [
-        { title: 'Todo en una tabla', body: 'Montos, cotización y motivo se editan fila por fila, sin salir del resumen.' },
+        { title: 'Todo en una tabla', body: 'Montos, cotización y motivo se editan fila por fila, sin salir del resumen. Los destinatarios salen de listas de contactos o de un XLS, y los envíos pueden ser recurrentes.' },
         { title: 'Refactor de la plataforma', body: 'Lideré el refactor visual y de reglas de negocio que la plataforma necesitaba para soportar el flujo.' },
         { title: 'El reto', body: 'Fue el proyecto más complejo de mi paso por Global66, con plazos ajustados.' },
       ],
       en: [
-        { title: 'Everything in one table', body: 'Amounts, quote and reason are edited row by row, without leaving the summary.' },
+        { title: 'Everything in one table', body: 'Amounts, quote and reason are edited row by row, without leaving the summary. Recipients come from contact lists or an XLS file, and transfers can recur.' },
         { title: 'Platform refactor', body: 'I led the visual and business-rule refactor the platform needed to support the flow.' },
         { title: 'The challenge', body: 'It was the most complex project of my time at Global66, with tight deadlines.' },
+      ],
+    },
+  },
+
+  datos: {
+    problem: {
+      es: 'La analítica dependía del dominio transaccional, y finanzas armaba a mano los extractos de cartera.',
+      en: 'Analytics depended on the transactional domain, and finance built the portfolio statements by hand.',
+    },
+    did: {
+      es: 'Construí la plataforma de datos: lakehouse en S3, ETLs con Glue y PySpark, y un data warehouse en Redshift.',
+      en: 'I built the data platform: an S3 lakehouse, ETLs with Glue and PySpark, and a Redshift data warehouse.',
+    },
+    result: {
+      es: 'Tableros alimentados desde la capa gold y extractos de cartera automáticos, sin proceso manual.',
+      en: 'Dashboards fed from the gold layer and automatic portfolio statements, with no manual process.',
+    },
+    facts: {
+      es: [
+        { value: '3', label: 'capas: bronze, silver y gold' },
+        { value: '3', label: 'hechos: pedidos, devoluciones y recaudos' },
+        { value: '5', label: 'dimensiones en el esquema en estrella' },
+      ],
+      en: [
+        { value: '3', label: 'layers: bronze, silver and gold' },
+        { value: '3', label: 'facts: orders, returns and collections' },
+        { value: '5', label: 'dimensions in the star schema' },
+      ],
+    },
+    deep: {
+      es: [
+        { title: 'Pipelines orquestados', body: 'ETLs en AWS Glue con PySpark leen la base transaccional por JDBC. Step Functions y Lambda los orquestan con validación, reintentos y alertas.' },
+        { title: 'Esquema en estrella', body: 'Pedidos, devoluciones y recaudos contra cliente, vendedor, producto, zona y tiempo. En Redshift, con sort y dist keys y vistas materializadas.' },
+        { title: 'Infraestructura como código', body: 'S3, Glue, Redshift, una VPC privada e IAM de mínimo privilegio, todo en Terraform.' },
+      ],
+      en: [
+        { title: 'Orchestrated pipelines', body: 'AWS Glue ETLs with PySpark read the transactional database over JDBC. Step Functions and Lambda orchestrate them with validation, retries and alerts.' },
+        { title: 'Star schema', body: 'Orders, returns and collections against customer, sales rep, product, zone and time. In Redshift, with sort and dist keys and materialized views.' },
+        { title: 'Infrastructure as code', body: 'S3, Glue, Redshift, a private VPC and least-privilege IAM, all in Terraform.' },
       ],
     },
   },
@@ -140,12 +179,12 @@ export const CASE_SUMMARY: Record<string, CaseSummary> = {
       en: 'Food exporters managed orders, data and sales reps in separate systems.',
     },
     did: {
-      es: 'Lideré el frontend: arquitectura, módulos clave e integración con el backend.',
-      en: 'I led the front-end: architecture, key modules and backend integration.',
+      es: 'Lideré la arquitectura full stack y separé el dominio transaccional de la capa de datos.',
+      en: 'I led the full stack architecture and decoupled the transactional domain from the data layer.',
     },
     result: {
-      es: 'Una plataforma modular, fácil de mantener y de ampliar.',
-      en: 'A modular platform, easy to maintain and extend.',
+      es: 'Una sola plataforma que sirve pedidos, devoluciones y recaudos a la app y a la analítica.',
+      en: 'One platform that serves orders, returns and collections to both the app and analytics.',
     },
     facts: {
       es: [
@@ -161,14 +200,14 @@ export const CASE_SUMMARY: Record<string, CaseSummary> = {
     },
     deep: {
       es: [
-        { title: 'Clean Architecture', body: 'Dominio, infraestructura y UI separados: React queda en el borde y la lógica de negocio no depende de él.' },
+        { title: 'Clean Architecture', body: 'Dominio, infraestructura y UI separados: React queda en el borde y la lógica de negocio no depende de él. El mismo dominio alimenta la app y la analítica.' },
         { title: 'Integraciones configurables', body: 'Una interfaz para configurar la integración y un motor que transforma Excel, CSV, TXT o bases de datos.' },
-        { title: 'Pedidos y mapas', body: 'Órdenes, devoluciones y recaudos en un módulo, y los recorridos de los vendedores en un mapa.' },
+        { title: 'Pedidos y tableros', body: 'El módulo de pedidos y devoluciones, de punta a punta, con tableros alimentados desde la capa gold del lakehouse.' },
       ],
       en: [
-        { title: 'Clean Architecture', body: 'Domain, infrastructure and UI kept apart: React sits at the edge and business logic does not depend on it.' },
+        { title: 'Clean Architecture', body: 'Domain, infrastructure and UI kept apart: React sits at the edge and business logic does not depend on it. The same domain feeds the app and analytics.' },
         { title: 'Configurable integrations', body: 'A UI to configure each integration and an engine that transforms Excel, CSV, TXT or databases.' },
-        { title: 'Orders and maps', body: 'Orders, returns and collections in one module, and sales reps’ routes on a map.' },
+        { title: 'Orders and dashboards', body: 'The orders and returns module, end to end, with dashboards fed from the lakehouse gold layer.' },
       ],
     },
   },
@@ -179,35 +218,35 @@ export const CASE_SUMMARY: Record<string, CaseSummary> = {
       en: 'Government procedures in Ecuador were scattered and slow.',
     },
     did: {
-      es: 'Lideré el frontend y un equipo de dos desarrolladores.',
-      en: 'I led the front-end and a team of two developers.',
+      es: 'Lideré el frontend, con dos desarrolladores, y la estrategia de datos.',
+      en: 'I led the front-end, with two developers, and the data strategy.',
     },
     result: {
-      es: 'Trámites centralizados, más rápidos y transparentes.',
-      en: 'Centralized procedures, faster and more transparent.',
+      es: 'Métricas de conversión por paso, casi en tiempo real, que guiaron mejoras de UX.',
+      en: 'Per-step conversion metrics, in near real time, that guided UX improvements.',
     },
     facts: {
       es: [
         { value: '4', label: 'pasos por trámite' },
         { value: '2', label: 'desarrolladores a mi cargo' },
-        { value: '1', label: 'panel de administración' },
+        { value: '1', label: 'modelo de eventos del trámite' },
       ],
       en: [
         { value: '4', label: 'steps per procedure' },
         { value: '2', label: 'developers I led' },
-        { value: '1', label: 'admin panel' },
+        { value: '1', label: 'event model for each procedure' },
       ],
     },
     deep: {
       es: [
         { title: 'Un trámite en 4 pasos', body: 'Datos personales, documentos, notaría y pago, en ese orden y sin salir del flujo.' },
         { title: 'Panel de administración', body: 'Crear y editar trámites, y seguir a los usuarios y lo que han hecho.' },
-        { title: 'Calidad', body: 'Pruebas unitarias y de integración, y la documentación completa de la aplicación.' },
+        { title: 'Eventos y métricas', body: 'Cada paso del trámite viaja por Kinesis Data Streams y Firehose a S3 particionado. DynamoDB guarda el estado actual; Athena y Redshift, la historia. Los reportes normativos salen de Glue, validados antes de cada envío.' },
       ],
       en: [
         { title: 'A procedure in 4 steps', body: 'Personal data, documents, notary and payment, in that order and without leaving the flow.' },
         { title: 'Admin panel', body: 'Create and edit procedures, and follow users and what they have done.' },
-        { title: 'Quality', body: 'Unit and integration tests, and full documentation of the app.' },
+        { title: 'Events and metrics', body: 'Every step of a procedure flows through Kinesis Data Streams and Firehose into partitioned S3. DynamoDB keeps the current state; Athena and Redshift, the history. Regulatory reports come out of Glue, validated before each submission.' },
       ],
     },
   },

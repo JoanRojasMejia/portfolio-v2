@@ -8,7 +8,10 @@ interface Props {
   description?: string;
 }
 
-const { title, description = 'Product Engineer en Global66. Diseño y construyo con Astro y Vue.' } = Astro.props;
+const {
+  title,
+  description = 'Product & Data Engineer con más de 6 años en fintech y govtech. Construyo productos y las plataformas de datos que los alimentan, desde la interfaz hasta el data warehouse.',
+} = Astro.props;
 ---
 <!doctype html>
 <html lang="es" data-theme="dark">
@@ -17,6 +20,15 @@ const { title, description = 'Product Engineer en Global66. Diseño y construyo 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Joan Rojas — Product & Data Engineer" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <link rel="icon" href="/assets/logo.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

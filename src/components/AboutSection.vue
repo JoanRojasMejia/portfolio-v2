@@ -15,13 +15,13 @@
       <div class="text">
         <div v-if="isEs" class="bio">
           <p class="serif pull">Diseño, producto y economía. Las tres cosas en la misma mesa.</p>
-          <p>Soy Joan Sebastián Rojas Mejía, de Bogotá. Soy Product Engineer en Global66, donde lideré el design system que llevó el producto de B2C a B2B. Diseño las interfaces y también las construyo, con Astro y Vue.</p>
-          <p>Estudio Economía en la Universidad Jorge Tadeo Lozano. Ese cruce entre diseño, producto y economía es parte de mi historia.</p>
+          <p>Soy Joan Sebastián Rojas Mejía, de Bogotá. Soy Product Engineer en Global66, donde lideré el design system que llevó el producto de B2C a B2B. Construyo productos y también los datos que los alimentan, desde la interfaz hasta el data warehouse.</p>
+          <p>Estudio Economía en la Universidad Jorge Tadeo Lozano. Por eso pienso en métricas e impacto: cada pantalla que diseño debería moverlas, y cada dato que modelo debería explicarlas.</p>
         </div>
         <div v-else class="bio">
           <p class="serif pull">Design, product and economics. All three on the same table.</p>
-          <p>I'm Joan Sebastián Rojas Mejía, from Bogotá. I'm a Product Engineer at Global66, where I led the design system that took the product from B2C to B2B. I design interfaces and I build them too, with Astro and Vue.</p>
-          <p>I study Economics at Universidad Jorge Tadeo Lozano. That crossing of design, product and economics is part of my story.</p>
+          <p>I'm Joan Sebastián Rojas Mejía, from Bogotá. I'm a Product Engineer at Global66, where I led the design system that took the product from B2C to B2B. I build products and the data behind them too, from the interface to the data warehouse.</p>
+          <p>I study Economics at Universidad Jorge Tadeo Lozano. That's why I think in metrics and impact: every screen I design should move them, and every data model I build should explain them.</p>
         </div>
         <div class="mono outside-label">{{ t.outside }}</div>
         <div class="outside">

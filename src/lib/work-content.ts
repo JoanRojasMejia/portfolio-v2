@@ -16,6 +16,43 @@ export interface WorkContent {
 }
 
 export const WORK_CONTENT: Record<string, WorkContent> = {
+  "datos": {
+    "year": "2022 - 2024",
+    "tags": [
+      "AWS S3",
+      "AWS Glue",
+      "PySpark",
+      "Athena",
+      "Redshift",
+      "Step Functions",
+      "Lambda",
+      "Terraform"
+    ],
+    "public": false,
+    "link": null,
+    "cover": "/assets/work/datos.webp",
+    "gallery": [
+      "/assets/work/datos-1.webp",
+      "/assets/work/datos-2.webp",
+      "/assets/work/datos-3.webp"
+    ],
+    "source": {
+      "cover": "",
+      "gallery": []
+    },
+    "story": {
+      "es": [
+        "En Celuweb construí la plataforma de datos de la fuerza de ventas. Una Clean Architecture separó el dominio transaccional de la capa de datos, para que pedidos, devoluciones y recaudos sirvieran a la app y a la analítica.",
+        "Los datos viven en un lakehouse en S3 con capas bronze, silver y gold, en Parquet particionado por fecha, catalogados con Glue Data Catalog y consultables con Athena. Los ETLs corren en AWS Glue con PySpark, leen la base transaccional por JDBC y se orquestan con Step Functions y Lambda, con validación, reintentos y alertas.",
+        "Encima hay un esquema en estrella en Redshift, optimizado con sort y dist keys y vistas materializadas. Desde ahí salen los tableros y los extractos mensuales de cartera, que antes eran un proceso manual de finanzas. Toda la infraestructura está en Terraform."
+      ],
+      "en": [
+        "At Celuweb I built the sales force data platform. A Clean Architecture decoupled the transactional domain from the data layer, so orders, returns and collections could serve both the app and analytics.",
+        "Data lives in an S3 lakehouse with bronze, silver and gold layers, as Parquet partitioned by date, cataloged with the Glue Data Catalog and queryable with Athena. ETLs run on AWS Glue with PySpark, read the transactional database over JDBC and are orchestrated with Step Functions and Lambda, with validation, retries and alerts.",
+        "On top sits a star schema in Redshift, tuned with sort and dist keys and materialized views. Dashboards and the monthly portfolio statements come from there; the statements used to be a manual finance process. All the infrastructure is in Terraform."
+      ]
+    }
+  },
   "multi": {
     "year": "2024 - now",
     "tags": [
@@ -124,6 +161,8 @@ export const WORK_CONTENT: Record<string, WorkContent> = {
       "Sass",
       "TypeScript",
       "GraphQL",
+      "AWS Glue",
+      "Redshift",
       "Git"
     ],
     "public": false,
@@ -158,7 +197,7 @@ export const WORK_CONTENT: Record<string, WorkContent> = {
     }
   },
   "comp": {
-    "year": "2023 - now",
+    "year": "2023 - 2024",
     "tags": [
       "React",
       "Sass",
@@ -265,7 +304,9 @@ export const WORK_CONTENT: Record<string, WorkContent> = {
       "Vue",
       "JavaScript",
       "Nodejs",
-      "MongoDB",
+      "DynamoDB",
+      "Kinesis",
+      "AWS Glue",
       "Sass",
       "Git"
     ],

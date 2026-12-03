@@ -206,7 +206,7 @@ const p = computed(() => {
 const ficha = computed(() => [
   { k: pt.value.company, v: p.value.company },
   { k: t.value.role, v: p.value.role },
-  { k: t.value.platform, v: 'Web' },
+  { k: t.value.platform, v: PROJECTS[idx.value].platform ?? 'Web' },
   { k: t.value.timeline, v: p.value.period },
   { k: 'STACK', v: p.value.stack },
 ]);
