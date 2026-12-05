@@ -1,5 +1,5 @@
 // Preview de 30 s y carátula desde la iTunes Search API (sin key). Solo se usa en
-// build time, junto con Last.fm. Si la búsqueda no encuentra la misma canción
+// el servidor, junto con ListenBrainz. Si la búsqueda no encuentra la misma canción
 // (mismo artista y título), no se devuelve nada: mejor sin preview que uno equivocado.
 
 export interface ItunesMatch {

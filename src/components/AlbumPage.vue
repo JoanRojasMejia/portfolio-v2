@@ -52,7 +52,7 @@
 
     <section id="discos" class="sheet mid bottom" data-screen-label="Álbum · discos">
       <div class="rule-head mono">
-        <span class="nowrap">05.3 · {{ t.rotation }}</span><span class="line"></span><span>{{ t.lastfm }}</span>
+        <span class="nowrap">05.3 · {{ t.rotation }}</span><span class="line"></span><span>{{ t.musicVia }}</span>
       </div>
       <Records :min="150" :gap="24" :title-size="24" />
     </section>

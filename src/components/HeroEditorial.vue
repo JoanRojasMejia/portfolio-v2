@@ -43,7 +43,7 @@ import { computed } from 'vue';
 import AsciiBuild from './AsciiBuild.vue';
 import ScrambleText from './ScrambleText.vue';
 import NowPlaying from './NowPlaying.vue';
-import type { RecentTrack } from '../lib/lastfm';
+import type { RecentTrack } from '../lib/listenbrainz';
 import { GLOBAL66, HERO_INTRO, LINKEDIN } from '../lib/hero-copy';
 import { greeting, lang, t } from '../lib/site';
 

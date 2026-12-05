@@ -26,7 +26,7 @@ import AlbumSection from './AlbumSection.vue';
 import AboutSection from './AboutSection.vue';
 import SiteFooter from './SiteFooter.vue';
 import BottomNav from './BottomNav.vue';
-import type { RecentTrack } from '../lib/lastfm';
+import type { RecentTrack } from '../lib/listenbrainz';
 import type { Calendar } from '../lib/calendar';
 import type { GymCalendar } from '../lib/hevy';
 import { startSite } from '../lib/site';

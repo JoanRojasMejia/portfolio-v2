@@ -26,7 +26,7 @@
         <a v-if="track" class="serif np-title" :href="track.url" target="_blank" rel="noopener noreferrer" :title="`${track.name} — ${track.artist}`">
           {{ track.name }}<span v-if="track.artist" class="np-by"> — {{ track.artist }}</span>
         </a>
-        <span v-else class="serif np-title">{{ t.lastfmOff }}</span>
+        <span v-else class="serif np-title">{{ t.musicOff }}</span>
       </div>
       <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
       <audio v-if="track?.preview" ref="audio" :src="track.preview" preload="none" @ended="onEnded" @error="audioFailed = true"></audio>
@@ -36,13 +36,12 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-import type { RecentTrack } from '../lib/lastfm';
+import type { RecentTrack } from '../lib/listenbrainz';
 import { t } from '../lib/site';
 
-// Pastilla "Últimamente escuchando" con la última canción de Last.fm. Arranca con la
+// Pastilla "Últimamente escuchando" con la última canción de ListenBrainz. Arranca con la
 // canción del build (así hay algo desde el primer pintado) y luego la pide a
-// /api/now-playing al cargar y cada POLL_MS mientras la pestaña está visible. La API
-// key nunca pasa por aquí. Si iTunes tiene preview, el disco lo reproduce (30 s);
+// /api/now-playing al cargar y cada POLL_MS mientras la pestaña está visible. Si iTunes tiene preview, el disco lo reproduce (30 s);
 // si no, play/pausa solo anima.
 const VOLUME = 0.35; // el sonido no debe sorprender a nadie
 const FADE_IN_MS = 600;
